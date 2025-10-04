@@ -368,7 +368,8 @@ COMMAND is a format-style string with two slots for LINK and FILENAME."
   "Call `org-download-image' with current kill."
   (interactive)
   (let ((k (current-kill 0)))
-    (unless (url-type (url-generic-parse-url k))
+    (unless (or (url-type (url-generic-parse-url k))
+                (file-readable-p k))
       (user-error "Not a URL: %s" k))
     (org-download-image
      (replace-regexp-in-string
